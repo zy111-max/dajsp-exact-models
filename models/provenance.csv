@@ -1,0 +1,7 @@
+﻿Model,Source,SourceSHA256,NewFile,Change
+MILP1,MILP1_1/MILP1_1.mod,88810784880030772934bf5df7ceb7b4c029dc040d9b58362b15d717041cc9d5,models/MILP1.mod,Algebraic model unchanged; UTF-8 normalization only
+MILP2,MILP2_1/MILP2_1.mod,da75517cd5ac8081931c24c04874ec8802e85867f06b9ffb4191212a21e4fd62,models/MILP2.mod,Algebraic model unchanged; UTF-8 normalization only
+MILP3,MILP3/MILP3.mod,3a9267bd73fc528330af2c33783835099d1e20e010d2e908a34f2ece65e602a0,models/MILP3.mod,Algebraic model unchanged; UTF-8 normalization only
+MILP4,MILP4/MILP4.mod,be01913ea08c461c63a50d35b29dc4c1281bf45d3e29d8ea59329aa320300ace,models/MILP4.mod,Algebraic model unchanged; UTF-8 normalization only
+CP,wzy4MILP/CP2/CP2.mod,adb4800dff231d7b54e02e8e8400cc81802d599944ea5e787a9cd05d92b55303,models/CP.mod,Algebraic model unchanged; UTF-8 normalization only
+MILP1-LB,MILP1_1/MILP1_1.mod,88810784880030772934bf5df7ceb7b4c029dc040d9b58362b15d717041cc9d5,models/MILP1_LB.mod,Only additional constraint: Cmax >= lower_bound

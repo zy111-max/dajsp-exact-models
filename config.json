@@ -1,0 +1,11 @@
+{
+  "oplrun": "C:\\Program Files\\IBM\\ILOG\\CPLEX_Studio221\\opl\\bin\\x64_win64\\oplrun.exe",
+  "dataset_version": "1.1.0",
+  "milp_threads": 0,
+  "cp_workers": null,
+  "memory_limit_gib": 20,
+  "generation_limit_s": 600,
+  "shutdown_grace_s": 60,
+  "solver_version_installed": "22.1.0.0",
+  "run_policy": "Sequential; original 100-1350s per-case limits; separate generate and solve times"
+}

@@ -1,0 +1,38 @@
+{
+  "code_version": "1.0.0",
+  "dataset_version": "1.1.0",
+  "dataset_repository": "https://github.com/zy111-max/dajsp-benchmark-instances",
+  "dataset_commit": "9b3449a97fdcf7f2b5a5bab5f997e4e13c2126c3",
+  "reference_run": "20261021_091450",
+  "reference_run_signature": "0f5e20b8d86e957247f2c60dc88e279ac8ec3448a64a7cba6aacc797305ec740",
+  "reference_task_count": 156,
+  "reference_repeat_count": 1,
+  "reference_hardware": {
+    "CPU": {
+      "Name": "Intel(R) Core(TM) Ultra 9 285H",
+      "NumberOfCores": 16,
+      "NumberOfLogicalProcessors": 16
+    },
+    "RAM": 34021425152,
+    "OS": {
+      "Caption": "Microsoft Windows 11 家庭版 中文版",
+      "Version": "10.0.26200",
+      "OSArchitecture": "64 位"
+    }
+  },
+  "solver_version": "22.1.0.0",
+  "preserved_byte_for_byte": [
+    "models/*.mod",
+    "run_experiments.py",
+    "config.json",
+    "tools/instance_io.py",
+    "instances/",
+    "validation/"
+  ],
+  "packaging_changes": [
+    "Portable Python batch launchers",
+    "Bilingual documentation",
+    "Offline verification and lower-bound utilities"
+  ],
+  "scope": "OPL interfaces use a common operation count per job. The released 26 cases visit every machine exactly once per job."
+}
