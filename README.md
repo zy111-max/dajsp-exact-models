@@ -4,7 +4,7 @@ Four mixed integer linear programming (MILP) formulations, a lower-bound-strengt
 
 [中文说明](README_zh.md) · [Models](models) · [Data format](FORMAT.md) · [Reference configuration](metadata/reference_run.json)
 
-**Code release: v1.0.0. Dataset: v1.1.0.** Model files, the Python experiment runner, and input files preserve the snapshot used for the completed `20261021_091450` experiment (26 instances × 6 models, one run per pair). Release packaging replaces user-specific launch paths and adds documentation and offline validation. No solver binaries are included.
+**Code release: v1.1.0. Dataset: v1.1.0.** Release v1.1.0 adds the folder [`revision/`](revision): 34 extended instances, the models with adjustable big-M values and time windows, 984 run records with all settings, the schedules of all 60 instances, the formula–code map and a script that recomputes the result tables of the paper. The v1.0.0 files described below are unchanged. Model files, the Python experiment runner, and input files preserve the snapshot used for the completed `20261021_091450` experiment (26 instances × 6 models, one run per pair). Release packaging replaces user-specific launch paths and adds documentation and offline validation. No solver binaries are included.
 
 ## Models
 
@@ -76,6 +76,8 @@ The bound combines job-chain lengths, machine loads divided by the number of fac
 - `summary.csv` averages time only over optimal runs. When solved subsets differ, those means are not full-suite comparisons. The lower-bound report uses matched optimal pairs. Hardware and solver settings affect timing; the reference experiment used one run per pair.
 
 ## Versioning and rights
+
+The revised manuscript uses v1.1.0; the first submission used v1.0.0.
 
 Use a fixed release or commit in the paper: [v1.0.0](https://github.com/zy111-max/dajsp-exact-models/releases/tag/v1.0.0). No DOI is claimed. `metadata/checksums.json` records release file hashes; `metadata/reference_run.json` records the input/model/configuration signature verified against the completed experiment. The reference run's private working paths, manuscript, and full execution logs are not included.
 
