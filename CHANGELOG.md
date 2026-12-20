@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.1.1 — 2026-12-20
+
+- Corrects `revision/docs/formula_code_map.md`: names of the product ordering variables in MILP2 and MILP3, completion-time constraints of MILP4, time windows of MILP3, model files of the five-seed runs.
+- Adds `revision/experiments/da09_stages.csv` and notes on reading the run records. Models, instances and run records are unchanged.
+
 ## v1.1.0 — 2026-12-20
 
 - Adds `revision/`: instances A2, DAE and DAEP (34), the model files of the additional experiments, their runner, 984 run records, feasible and best schedules of all 60 instances, model sizes, formula–code map and offline verification (`python revision/verify_revision.py`).

@@ -11,6 +11,7 @@ Additional instances, models, run records and schedules for the revised manuscri
 | `experiments/runs.csv` | 984 runs with all settings (threads, seed, time limit, M, H, U), status, objective, bound, times, nodes, model size and memory |
 | `experiments/reference_runs_v1.csv` | The 156 runs of v1.0.0 (26 instances, 6 models) |
 | `experiments/upper_bounds.json`, `best_schedules.json` | Feasible schedule giving `U`, and best schedule found, for each of the 60 instances |
+| `experiments/da09_stages.csv` | Stages of the DA09 runs with seeds 1–5, read from the solver logs |
 | `experiments/model_sizes.csv` | Model sizes reported by the solver |
 | `paper_tables.py` | Recomputes tables 3 and 5–8 of the paper from the records; `--check` compares with the printed values |
 | `verify_revision.py` | File hashes, OPL/TXT equality, lower bounds, all schedules, regenerated instances and paper tables. Python only, no solver |
@@ -25,6 +26,13 @@ python revision/run_revision.py --smoke --run
 
 `experiment` in `runs.csv`: `seeds` (v1.0.0 models MILP1 and MILP1-LB, seeds 1–5), `lp_L`/`lp_U` (continuous relaxation with M = L or U), `root_L`/`root_U` (root node only), `milp3_tight_h` and `milp3_window` (MILP3 with a tightened time range, without and with start-time windows), `extended` (34 extended instances). On the extended instances MILP1 and MILP1-LB use M = L; MILP2–MILP4 use M = U, and MILP3 also uses the start-time windows. The gap tolerance of these runs is 0. The thread count differs between batches and is listed for every run, so times should be compared only between runs with the same setting. Two MILP4 runs (DAE01, DAEP12) were repeated with node files on disk because the first attempt reached the memory guard; the repeated runs are listed. `MILP1.mod` is the file used in the experiments without switches that are not used in the paper; with the published settings both generate the same model.
 
+Notes on reading the records:
+
+- The `seeds` runs used the v1.0.0 files `models/MILP1.mod` and `models/MILP1_LB.mod` (14 threads, relative and absolute gap tolerance 0). `run_revision.py --seeds` only selects the random seeds and always reads `revision/models/`; the integer models are equivalent, but the order of variables and constraints differs, so node counts and times need not repeat.
+- `M` is the big-M value that was used. `U` is the upper bound stored with a run; in runs with `big_m = L` it did not enter the model and may be an earlier, weaker bound (for example DA09 in `lp_L`).
+- `experiments/da09_stages.csv` splits the ten DA09 runs of the `seeds` group at the first time the optimal value 1929 was logged: lower bound and nodes at that time, remaining nodes and time, and the binary variables left after the restart.
+- Not included: the symmetry checks of the continuous relaxations and the stepwise strengthening tests mentioned in the response to the reviewers.
+
 ## 中文说明
 
 本目录为修改稿补充实验的算例、模型、运行记录和调度方案，仓库根目录的 v1.0.0 文件保持不变。
@@ -36,3 +44,8 @@ python revision/run_revision.py --smoke --run
 - `docs/formula_code_map.md`：论文公式与代码的逐式对照。
 
 各批次的线程数不同，已在 `runs.csv` 中逐次列出，求解时间只宜在相同设置下比较。
+
+- `seeds` 组使用仓库根目录 `models/` 下的 v1.0.0 模型 MILP1 与 MILP1_LB（14 线程，相对与绝对间隙容差均为 0）。`run_revision.py --seeds` 只选择随机种子，始终读取 `revision/models/`；两套整数模型等价，但变量与约束的生成顺序不同，节点数和耗时不一定重现。
+- `M` 为实际使用的大 M；`big_m = L` 的记录中，`U` 未进入模型，可能是较早的较弱上界（如 `lp_L` 中的 DA09）。
+- `experiments/da09_stages.csv` 按首次记录最优值 1929 的时刻划分 DA09 的 10 次求解：当时的下界与节点数、其后的节点数与耗时，以及重启后剩余的二元变量数。
+- 未包含线性松弛的对称性对照试验和回复信中提到的逐步强化试验。
