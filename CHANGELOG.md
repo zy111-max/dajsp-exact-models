@@ -1,8 +1,8 @@
 # Changelog
 
-## Replacement inputs (in progress)
+## 60 distinct instances and updated results
 
-- Replace DAEP07 and DAEP10 with distinct assembly loads. Retire 12 obsolete runs and their dependent results. The previous files remain available at db501a7.
+- Replace DAEP07 and DAEP10 with distinct assembly loads. Include all 12 new runs, verified schedules and recomputed tables for the expanded sample. The previous files remain available at db501a7.
 
 ## v1.1.1 — 2026-12-20
 

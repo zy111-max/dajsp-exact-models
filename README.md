@@ -4,7 +4,7 @@ Four mixed integer linear programming (MILP) formulations, a lower-bound-strengt
 
 [中文说明](README_zh.md) · [Models](models) · [Data format](FORMAT.md) · [Reference configuration](metadata/reference_run.json)
 
-**60 distinct inputs. DAEP07 and DAEP10 have been replaced. Their 12 runs are pending and are excluded from the current records. See [revision notes](revision/README.md).** Release v1.1.0 adds the folder [`revision/`](revision): 34 extended instances, the models with adjustable big-M values and time windows, 972 retained run records with all settings, feasible upper bounds for all 60 instances, the formula–code map and a script that recomputes the result tables of the paper. The v1.0.0 files described below are unchanged. Model files, the Python experiment runner, and input files preserve the snapshot used for the completed `20261021_091450` experiment (26 instances × 6 models, one run per pair). Release packaging replaces user-specific launch paths and adds documentation and offline validation. No solver binaries are included.
+**Paper dataset: 60 distinct inputs (26 base and 34 extended).** See [reproduction instructions](revision/README.md) and [per-instance data](revision/experiments/paper_cases.csv). Run `python revision/verify_revision.py` to verify the current dataset and results. The root-level scripts below cover only the 26 base cases.
 
 ## Models
 

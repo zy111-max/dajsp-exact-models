@@ -6,6 +6,7 @@
 import argparse
 import csv
 import json
+import io
 import math
 import statistics as st
 import sys
@@ -53,11 +54,6 @@ def main_run(c, m):
     (r,) = pick('extended', c, m)
     return float(r['solve_s']), r['status'] == 'OPTIMAL', r['status'] in ('OPTIMAL', 'FEASIBLE')
 
-
-PENDING = [c for c in EXT if c not in BEST or any(len(pick('extended', c, m)) != 1 for m in MILP+('MILP1-LB', 'CP'))]
-if PENDING:
-    print('Pending new runs. Tables withheld for: '+', '.join(PENDING))
-    sys.exit(0 if __name__ == '__main__' and '--check' not in sys.argv else 1)
 
 M = {(c, m): main_run(c, m) for c in CASES for m in MILP+('MILP1-LB', 'CP')}
 num = lambda c: int(c[-2:]) if c[-2:].isdigit() else 0
@@ -120,18 +116,34 @@ def wilcoxon(d):
     return min(1, 2*sum(v for s, v in count.items() if s <= low)/2**len(d)) if total else 1
 
 
-def table8():
+def table8(exclude=()):
     sets = {'DAM': BASE[:0]+[c for c in BASE if c.startswith('DAM')], 'DA': [c for c in BASE if not c.startswith('DAM')], 'A2': dict(GROUPS)['A2'],
             'DAE': [c for c in EXT if c.startswith('DAE') and c[3] != 'P'], 'DAEP': [c for c in EXT if c.startswith('DAEP')], 'all': CASES,
             'LB0=C*': [c for c in CASES if BEST[c] == B[c]['LB0']], 'LB0<C*': [c for c in CASES if BEST[c] > B[c]['LB0']]}
     out = {}
     for k, x in sets.items():
-        x = [c for c in x if M[c, 'MILP1'][1] and M[c, 'MILP1-LB'][1]]
+        x = [c for c in x if c not in exclude and M[c, 'MILP1'][1] and M[c, 'MILP1-LB'][1]]
         d = [round(1000*M[c, 'MILP1-LB'][0])-round(1000*M[c, 'MILP1'][0]) for c in x]
         a, b, q = sum(v < 0 for v in d), sum(v > 0 for v in d), st.quantiles(d, n=4, method='inclusive')
         out[k] = [len(x), f'{a}/{b}', f'{st.median(d):.1f}', f'{q[0]:.1f}', f'{q[2]:.1f}', f"{sgm([M[c, 'MILP1'][0] for c in x]):.2f}/{sgm([M[c, 'MILP1-LB'][0] for c in x]):.2f}",
                   f'{sign_test(a, b):.3f}', f'{wilcoxon(d):.3f}']
     return out
+
+
+def case_csv():
+    """One row per distinct input. Keep reference values separate from timed runs."""
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator='\n')
+    models = MILP+('MILP1-LB', 'CP')
+    w.writerow(['instance', 'group', 'R', 'LP1', 'LB0', 'LP_gap_pct', 'LB0_gap_pct', 'rho', 'table8'] +
+               [m+'_'+v for m in models for v in ('s', 'proved', 'feasible')])
+    for group, names in GROUPS[:-1]:
+        for c in names:
+            w.writerow([c, group, BEST[c], B[c]['LP1'], B[c]['LB0'],
+                        round(gap(c, B[c]['LP1']), 6), round(gap(c, B[c]['LB0']), 6), round(B[c]['rho'], 6),
+                        int(M[c, 'MILP1'][1] and M[c, 'MILP1-LB'][1])] +
+                       [v for m in models for t, p, f in [M[c, m]] for v in (t if math.isfinite(t) else '', int(p), int(f))])
+    return buf.getvalue()
 
 
 TABLES = {'Table 3: average gap (%) of LP (M=L, M=U) and root bound (M=L, M=U)': table3, 'Table 5: instances, proved optimal (feasible) per model, shifted geometric mean time of MILP1, MILP1-LB, CP': table5,
@@ -141,7 +153,10 @@ TABLES = {'Table 3: average gap (%) of LP (M=L, M=U) and root bound (M=L, M=U)':
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--check', action='store_true')
+    p.add_argument('--csv', type=Path, help='export the 60 analysis rows')
     a = p.parse_args()
+    if a.csv:
+        a.csv.write_bytes(case_csv().encode('utf-8'))
     result = {}
     for title, f in TABLES.items():
         result[title[:7]] = {k: [str(v) for v in r] for k, r in f().items()}
@@ -150,8 +165,16 @@ if __name__ == '__main__':
             for k, r in result[title[:7]].items():
                 print('  ', k.ljust(14), '  '.join(v.rjust(8) for v in r))
             print()
+    sensitivity = table8(exclude={'DA10'})['all']
+    print('Table 8 without DA10 (n, faster/slower, sign p, Wilcoxon p):', *sensitivity[:2], *sensitivity[-2:])
     if a.check:
+        if sensitivity[:2]+sensitivity[-2:] != [49, '28/21', '0.392', '0.815']:
+            sys.exit('Table 8 sensitivity mismatch')
+        if (HERE/'experiments/paper_cases.csv').read_text(encoding='utf-8') != case_csv():
+            sys.exit('Analysis CSV mismatch')
         paper = json.loads((HERE/'experiments/paper_values.json').read_text(encoding='utf-8'))
+        if paper.keys() != result.keys():
+            sys.exit("Table list mismatch")
         for t, rows in paper.items():
             if rows != result[t]:
                 sys.exit(f'{t}: {[(k, rows[k], result[t].get(k)) for k in rows if rows[k] != result[t].get(k)]}')

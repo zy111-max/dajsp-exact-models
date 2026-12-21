@@ -1,12 +1,13 @@
 {
- "README.md": "cd688c227e3d55efc5117f98656156100f5d794d336eedd3907d6601b808a27a",
+ "README.md": "fcafc39ae2c5475650d6b22df9077acc7b1544f41d9afa5bd4b74eadad9ea39c",
  "docs/formula_code_map.md": "23c11d07997b4a3d1548ea421cf5c15f6604c35b126effdf6509d963aee5b66a",
- "experiments/best_schedules.json": "7995e81b12b4ba6e4c7faaa221e02dcb47f6e4cbafea75aed54786c5090bb9d7",
+ "experiments/best_schedules.json": "42f87d694b25ef5f179c924d0fd8316df3997dbf37d45b19d10c40fe1ddf5911",
  "experiments/da09_stages.csv": "5cb986dbe7b1119b02f4563fa86dc93ef2123a7b94dd75da630d64117a8ce472",
- "experiments/model_sizes.csv": "e9ecfd98cebcd20e0110eb33344d72dc10a44409e7b516c25931e29c6607e7dd",
- "experiments/paper_values.json": "c1d4c941d608063514c6ece2d67fc71e791a54e33f5d8b931c7be38e5f3300ee",
+ "experiments/model_sizes.csv": "c665a3cfa2cd83420fefebdddb2a86a90b4795b66d8b2257bedd1a68e37f3315",
+ "experiments/paper_cases.csv": "ef94248a9103fede065f65ca94552b0c95cfff9a5a5c0867d7b95397f830cb5a",
+ "experiments/paper_values.json": "3718439125ccd4ed84e27b2bc8c018faceb1c5a231ec5bd8eb42038ffbbafead",
  "experiments/reference_runs_v1.csv": "dddb782e352f9d87a749330ec76709e19a0cbc94df71c31c68fc32ec2ef5975c",
- "experiments/runs.csv": "3ea9d1adaf594d6a61e3580c779ccab432b94bf0394d0dde5e850eef69d1e7aa",
+ "experiments/runs.csv": "429301b5291e4dca85841e31c918829408e9a1b8e354483b17ec91bb9e45e09b",
  "experiments/upper_bounds.json": "d57dc920db61613e2d9755750d002a831165e511518421afc74a3466f5726bb6",
  "instances/bounds/DA01_A2.dat": "69e3c3c4ddf0e3c1d14e70ddd71e8fd55b6cebd7df3ce11a7548cfe1380f5d15",
  "instances/bounds/DA02_A2.dat": "e44a6825774a255411bf36a95f832333cfe73350c3da10e069b00cc1a7d71303",
@@ -116,11 +117,11 @@
  "models/MILP2.mod": "54545650b25c51c8d6e3606999f3ba80e396a4078016646c8f9191dc3349c4b6",
  "models/MILP3.mod": "c8341843e52ada932816947a3710de2350940110d9e77b3112500bb0197c0c1a",
  "models/MILP4.mod": "8400a79e7cc56a3761b8e1e2e7684a3c679b79bc85bce426aed96499bc596515",
- "paper_tables.py": "a72c4e619ddb9dd562bd8bb9095696605530ec2d983d4d70ab370981710a186a",
+ "paper_tables.py": "fbb4cb48032efe25c3ed74b2ad08c3cc2b6193c1b017f38f8c24db43d458dcfe",
  "run_revision.py": "224856432a70570d929cdfd58c204829e6f1c8be9741dacea63d72c5b3227304",
  "tools/generate_instances.py": "1808ef647a686a0ebfce13a0ae53a35757d37fde6bb4364b9e2c50c37fe43584",
  "tools/schedule_check.py": "36bd15f277755d1d9058f02683e924e9c9a2ca59fe640de603a693c9dc1d1aa7",
  "tools/upper_bound.py": "28c08d3bfa4ac69877a9f7bcaeb3dc23942f436c37c2dadd0791c033fde837d4",
  "validation/TABLE1.dat": "c46b20894ac73b598756eaf7321b6c5d234a215c35b8562e142a698ea0abb5c8",
- "verify_revision.py": "dd26a13fafbcfed70a4642b24617250ab2049c1f569b89e5ec8bc2aca2eef5da"
+ "verify_revision.py": "b6b4a5111b7c3b36094674fb921fe5eb2956ff3c12bec3fddd629007a073a72d"
 }
