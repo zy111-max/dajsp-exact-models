@@ -54,14 +54,20 @@ def main_run(c, m):
     return float(r['solve_s']), r['status'] == 'OPTIMAL', r['status'] in ('OPTIMAL', 'FEASIBLE')
 
 
+PENDING = [c for c in EXT if c not in BEST or any(len(pick('extended', c, m)) != 1 for m in MILP+('MILP1-LB', 'CP'))]
+if PENDING:
+    print('Pending new runs. Tables withheld for: '+', '.join(PENDING))
+    sys.exit(0 if __name__ == '__main__' and '--check' not in sys.argv else 1)
+
 M = {(c, m): main_run(c, m) for c in CASES for m in MILP+('MILP1-LB', 'CP')}
 num = lambda c: int(c[-2:]) if c[-2:].isdigit() else 0
 GROUPS = [('DAM01-08', [c for c in BASE if c.startswith('DAM') and num(c) <= 8]), ('DAM09-16', [c for c in BASE if c.startswith('DAM') and num(c) > 8]),
           ('DA01-05', [c for c in BASE if not c.startswith('DAM') and num(c) <= 5]), ('DA06-10', [c for c in BASE if not c.startswith('DAM') and num(c) > 5]),
           ('A2', [c for c in EXT if c.endswith('_A2')])]
 for s in ('DAE', 'DAEP'):
-    for q, rho in enumerate((0.5, 1.5, 3.0)):
-        GROUPS.append((f'{s} rho={rho}', [c for c in EXT if c.startswith(s) and c[len(s)].isdigit() and (num(c)-1) % 3 == q]))
+    for rho in ((0.5, 0.75, 1.5, 3.0) if s == "DAEP" else (0.5, 1.5, 3.0)):
+        GROUPS.append((f'{s} rho={rho}', [c for c in EXT if c.startswith(s) and c[len(s)].isdigit() and abs(B[c]["rho"]-rho) < 0.05]))
+assert sorted(c for _, group in GROUPS for c in group) == sorted(CASES)
 GROUPS.append(('all', CASES))
 
 

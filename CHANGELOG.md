@@ -1,5 +1,9 @@
 # Changelog
 
+## Replacement inputs (in progress)
+
+- Replace DAEP07 and DAEP10 with distinct assembly loads. Retire 12 obsolete runs and their dependent results. The previous files remain available at db501a7.
+
 ## v1.1.1 — 2026-12-20
 
 - Corrects `revision/docs/formula_code_map.md`: names of the product ordering variables in MILP2 and MILP3, completion-time constraints of MILP4, time windows of MILP3, model files of the five-seed runs.

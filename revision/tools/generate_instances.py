@@ -71,8 +71,9 @@ def build():
             out[f'DAE{3*g+q+1:02d}'] = extended(3*g+q+1, n, F, rho, 1)
     for g, (n, F) in enumerate(sizes):
         d = extended(3*g+1, n, F, 0.5, 2)
-        for q, factor in enumerate((1, 3, 6)):
-            out[f'DAEP{3*g+q+1:02d}'] = dict(d, assembly_time=[factor*t for t in d['assembly_time']])
+        # In the 30-job groups only, replace the duplicate low-load input.
+        for q, factor in enumerate((1.5 if n == 30 else 1, 3, 6)):
+            out[f'DAEP{3*g+q+1:02d}'] = dict(d, assembly_time=[round(factor*t) for t in d['assembly_time']])
     return out
 
 
